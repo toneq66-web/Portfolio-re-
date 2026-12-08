@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seungmo Kim — Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ───── 인트로: From problems → (잠시 뒤) to value. ───── -->
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro-1"><span>From problems</span></p>
+  <p class="intro-2"><span>to value.</span></p>
+</div>
+
+<!-- ───── 위쪽 고정 메뉴: 왼쪽 이름 · 오른쪽 Work / About / KO·EN ───── -->
+<header class="topnav" id="topnav">
+  <button class="mark" data-go="work"><span data-k="profile.name"></span></button>
+  <nav class="menu">
+    <button data-go="work">Work</button>
+    <button data-go="about">About</button>
+    <span class="lang"><button data-lang="ko">KO</button><i>/</i><button data-lang="en">EN</button></span>
+  </nav>
+</header>
+
+<!-- ───── About: 자기소개 (메뉴에서 열림) ───── -->
+<section class="about-page" id="aboutPage" aria-label="About">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="philosophy">
+          <h2 data-k="profile.title"></h2>
+          <p class="sub" data-k="profile.sub"></p>
+          <p class="body" data-k="profile.body"></p>
+        </div>
+        <div class="id-block">
+          <div class="who-id">
+            <h1 data-k="profile.name"></h1>
+            <p class="job" data-k="profile.job"></p>
+          </div>
+          <div class="id-cols">
+            <div class="edu">
+              <h3>Education</h3>
+              <p class="school" data-k="profile.school"></p>
+              <p class="dept" data-k="profile.dept"></p>
+            </div>
+            <div class="contact">
+              <h3>Contact</h3>
+              <div class="row">
+                <div class="c-item" id="tel"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-k="profile.phone"></span></div>
+                <div class="c-item" id="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg><span data-k="profile.email"></span></div>
+                <div class="c-item" id="behance" title="Behance 새 창으로 열기"><span class="be-icon">Bē</span><span data-k="profile.behance"></span><span class="go">↗</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="spec" data-spec="experience"><h3>Experience</h3><ul></ul><button class="edit-only spec-add" data-spec-add="experience">+ 추가</button></div>
+        <div class="spec" data-spec="award"><h3>Award</h3><ul></ul><button class="edit-only spec-add" data-spec-add="award">+ 추가</button></div>
+      </div>
+    </div>
+</section>
+
+<div class="app" id="app">
+
+  <!-- ───── 작품: 제품 사진 한 장을 화면 가득 ───── -->
+  <main class="stage" id="stage">
+    <div class="shade"></div>   <!-- 아래쪽 글자 자리만 아주 옅게 -->
+
+    <div class="info" id="info">
+      <p class="count" id="count"></p>
+      <div class="brand"><span class="brand-text" id="brandText" data-k="p.brand"></span><img class="logo" id="logo" alt=""></div>
+      <p class="tagline" data-k="p.tagline"></p>
+      <p class="headline" data-k="p.headline"></p>
+    </div>
+
+    <!-- 작품 목록: 번호 + 이름 (올리면 배경이 바뀌고, 누르면 상세) -->
+    <nav class="index" id="index" aria-label="Works"></nav>
+  </main>
+</div>
+
+<!-- 프로젝트 상세 — 왼쪽: 요약 + 흐름 (프로필 자리에 겹쳐 나옴) -->
+<aside class="d-side" id="dSide"></aside>
+<article class="detail" id="detail">
+  <div id="detailBody"></div>
+</article>
+
+<!-- 편집 -->
+<button class="edit-toggle" id="editToggle">✎ 편집</button>
+<div class="toolbar" id="toolbar">
+  <span class="tb-handle" id="tbHandle" title="드래그해서 옮기기">⠿</span>
+  <span class="tb-label">이 작품</span>
+  <button data-act="thumb">썸네일 사진</button>
+  <button data-act="bg">배경 사진</button>
+  <button data-act="hero" title="상세 페이지 맨 위 큰 사진 (없으면 배경 사진을 씀)">상세 사진</button>
+  <span class="seg"><span class="seg-label">로고</span><button data-act="logoText">글자</button><button data-act="logoImg">사진</button></span>
+  <button data-act="logoPick">로고 사진 바꾸기</button>
+  <button data-act="up">↑ 앞으로</button>
+  <button data-act="down">↓ 뒤로</button>
+  <button data-act="del" class="danger">삭제</button>
+  <span class="tb-sep"></span>
+  <span class="font-ctl off" id="fontCtl">
+    <span class="seg"><span class="seg-label">글꼴</span><button data-act="fontP">Pretendard</button><button data-act="fontI" style="font-family: Impact, 'Anton', sans-serif">Impact</button></span>
+    <span class="seg wt"><span class="seg-label">굵기</span><select id="weight"><option value="100" style="font-weight:100">Thin</option><option value="200" style="font-weight:200">ExtraLight</option><option value="300" style="font-weight:300">Light</option><option value="400" style="font-weight:400">Regular</option><option value="500" style="font-weight:500">Medium</option><option value="600" style="font-weight:600">SemiBold</option><option value="700" style="font-weight:700">Bold</option><option value="800" style="font-weight:800">ExtraBold</option><option value="900" style="font-weight:900">Black</option></select></span>
+    <span class="seg clr"><span class="seg-label">색</span><input type="color" id="colorPick" title="색 고르기"><input id="colorHex" maxlength="7" placeholder="#2b2b2b" spellcheck="false" autocomplete="off" title="예: ffffff 또는 #2563eb"><button data-act="colorReset" title="기본 색으로">↺</button></span>
+  </span>  <span class="tb-sep"></span>
+  <button data-act="add">+ 작품 추가</button>
+  <span class="tb-sep"></span>
+  <button data-act="export">파일로 저장</button>
+  <button data-act="reset" class="danger">처음으로</button>
+  <button data-act="done" class="primary">완료</button>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="picker" accept="image/*" hidden>
+
+<script src="content.js"></script>
+<script src="content-en.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
